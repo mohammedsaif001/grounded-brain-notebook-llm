@@ -101,7 +101,10 @@ async function fetchViaApify(videoId: string, token: string) {
             .trim();
 
         if (!content) {
-            logger.warn({ kind: "ingest", videoId, apifyError: item?.error }, "Apify returned no transcript");
+            logger.warn(
+                { kind: "ingest", videoId, apifyError: item?.error },
+                "Apify returned no transcript",
+            );
             throw APIError.BadRequest("No transcript found for this video");
         }
 
@@ -114,7 +117,10 @@ async function fetchViaApify(videoId: string, token: string) {
             durationSeconds: Number.isFinite(lengthSeconds)
                 ? lengthSeconds
                 : durationOf(
-                      (item?.transcript ?? []).map((s) => ({ offset: s.start, duration: s.duration })),
+                      (item?.transcript ?? []).map((s) => ({
+                          offset: s.start,
+                          duration: s.duration,
+                      })),
                   ),
         };
     } catch (error) {
